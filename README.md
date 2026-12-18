@@ -54,7 +54,17 @@ VideoAnalyzer can also take **links** instead of files and turn each video into 
 - **Lesson analysis by a local model** (OpenAI-compatible endpoint: Ollama, vllm-mlx, LM Studio — never a hosted API):
   lesson name, summary, key points, tools, category, and a recommendation (adopt / trial / watch / skip, value 0–10,
   where it fits your production flow, effort, steps). Thumbnails are sent as images when the model supports vision.
-  Describe your production flow in a file and point `VA_PRODUCTION_CONTEXT` at it. A video with **several topics** (a
+  Describe your current priorities, products, hardware, constraints and validation criteria in a **private** UTF-8 file
+  (1–8000 characters) and point `VA_PRODUCTION_CONTEXT` at it. Do not commit private strategy to this repository.
+  An explicitly configured but unreadable/invalid file leaves analysis unsuccessful rather than silently using stale context.
+  Without a file, the model uses a generic, inventory-agnostic context.
+  The opportunity-v1 score combines relevance (45%), potential impact (35%), feasibility (15%) and testability (5%);
+  evidence credibility is rated separately. Irrelevant ideas are capped at 2/10; material blockers prevent trials.
+  Promising, testable proposals are trials, not automatic adoption or deployment. Older model output without valid
+  dimensions is marked as a legacy model-only score. Local metadata keeps assessment and context fingerprint;
+  existing exports keep their schema and include the scoring audit trail in the recommendation rationale.
+  Before enabling automatic export, evaluate with representative sources in a test environment.
+  A video with **several topics** (a
   roundup, or a tip that moves on to another) becomes one lesson that covers every topic: its name lists them, the
   summary gives each at least one sentence, and the key points (up to 12) have at least one per topic.
 - **Web links are checked in code, not trusted from the model** (`vet_links`): each link is its own key point at the
@@ -71,7 +81,7 @@ Settings go in the environment or `~/.video-transcriber/config.json` (Finder lau
 |---|---|
 | `VA_LLM_URL` / `VA_LLM_MODEL` | `http://127.0.0.1:11434/v1` / `qwen3.8:27b` |
 | `VA_LLM_VISION` | `1` |
-| `VA_PRODUCTION_CONTEXT` | built-in description |
+| `VA_PRODUCTION_CONTEXT` | generic, inventory-agnostic context |
 | `VA_BADMONKEY_URL` / `VA_BADMONKEY_KEY` | `http://127.0.0.1:4181` / — (the workspace's `BM_RESEARCH_KEY`) |
 | `VA_AUTO_EXPORT` | `1` |
 | `VA_DATA_DIR` | `~/.video-transcriber` |
@@ -83,6 +93,8 @@ Settings go in the environment or `~/.video-transcriber/config.json` (Finder lau
 If the model is down the video is still saved; press **Re-analyse** later.
 
 **From the phone:** links shared with the BadMonkey "Send to R&D" iPhone Shortcut wait in the workspace's phone inbox; VideoAnalyzer claims each link with its fencing token, heartbeats it every two minutes while queued or processing, and reports it as saved or failed with the same token. A `409` abandons the stale claim. Video files saved to iCloud Drive → BadMonkey Inbox are picked up too.
+
+For the opportunity-scoring acceptance and rollout gates, see [R&D validation](docs/RD-Validation.md).
 
 ## Quick Start
 
