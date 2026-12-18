@@ -94,6 +94,8 @@ If the model is down the video is still saved; press **Re-analyse** later.
 
 **From the phone:** links shared with the BadMonkey "Send to R&D" iPhone Shortcut wait in the workspace's phone inbox; VideoAnalyzer claims each link with its fencing token, heartbeats it every two minutes while queued or processing, and reports it as saved or failed with the same token. A `409` abandons the stale claim. Video files saved to iCloud Drive → BadMonkey Inbox are picked up too.
 
+For the opportunity-scoring acceptance and rollout gates, see [R&D validation](docs/RD-Validation.md).
+
 ## Quick Start
 
 ### Prerequisites
